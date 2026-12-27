@@ -1,0 +1,12 @@
+{
+  "batch_id": "BAD-1",
+  "currency": "EUR",
+  "extra_field": "no-autorizado",
+  "items": [
+    {
+      "sku": "A",
+      "qty": true,
+      "unit_price": -5
+    }
+  ]
+}

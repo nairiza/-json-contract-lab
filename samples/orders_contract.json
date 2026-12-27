@@ -1,0 +1,48 @@
+{
+  "contract_version": "1.0",
+  "name": "orders-batch-v1",
+  "root": {
+    "type": "object",
+    "required": ["batch_id", "currency", "items"],
+    "allow_additional": false,
+    "properties": {
+      "batch_id": {
+        "type": "string",
+        "pattern": "^ORD-[0-9]{4}$"
+      },
+      "currency": {
+        "type": "string",
+        "enum": ["PEN", "USD"]
+      },
+      "items": {
+        "type": "array",
+        "min_items": 1,
+        "items": {
+          "type": "object",
+          "required": ["sku", "qty", "unit_price"],
+          "allow_additional": false,
+          "properties": {
+            "sku": {
+              "type": "string",
+              "min_length": 3,
+              "max_length": 16
+            },
+            "qty": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "unit_price": {
+              "type": "number",
+              "minimum": 0.01
+            },
+            "discount": {
+              "type": "boolean",
+              "nullable": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

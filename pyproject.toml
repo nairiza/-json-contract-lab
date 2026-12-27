@@ -1,0 +1,14 @@
+[build-system]
+requires = []
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "json-contract-lab"
+version = "1.0.0"
+description = "Auditor offline de contratos JSON con trazabilidad SHA-256 y reportes HTML glassmorphic."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+json-contract-lab = "json_contract_lab.cli:main"
